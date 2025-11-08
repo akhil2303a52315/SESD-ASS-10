@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ShopVivid – Super Colourful E-Commerce</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    
+    <style>
+        /* ==== FULLY COLOURFUL INLINE STYLES ==== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #a29bfe 100%);
+            color: #2d3436;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        .app { max-width: 1300px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255,255,255,0.95); padding: 1.2rem 1.5rem;
+            border-radius: 18px; margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            backdrop-filter: blur(12px);
+        }
+        .logo {
+            font-size: 2rem; font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .nav a {
+            margin-left: 1.5rem; text-decoration: none; font-weight: 600;
+            color: #636e72; transition: color .3s;
+        }
+        .nav a:hover { color: #ff6b6b; }
+
+        /* Section */
+        .section {
+            background: white; border-radius: 20s 20px;
+            padding: 2rem; margin-bottom: 1.5rem;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+            animation: popIn .6s ease-out;
+        }
+        .section-title {
+            font-size: 1.9rem; margin-bottom: 1.5rem; font-weight: 700;
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* Product Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Product Card – Each has a unique colour */
+        .card {
+            background: white; border-radius: 18px; overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all .3s ease;
+        }
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+        }
+        .card-img {
+            height: 180px; background-size: cover; background-position: center;
+            position: relative;
+        }
+        .card-img::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 50%; background: linear-gradient(transparent, rgba(0,0,0,0.4));
+        }
+        .card-body { padding: 1.2rem; }
+        .card-title { font-size: 1.15rem; font-weight: 600; margin-bottom: .5rem; }
+        .card-price {
+            font-size: 1.45rem; font-weight: 700; margin-bottom: .8rem;
+        }
+
+        /* Colour Themes for Cards */
+        .card:nth-child(1) .card-price { color: #e17055; }
+        .card:nth-child(2) .card-price { color: #00b894; }
+        .card:nth-child(3) .card-price { color: #6c5ce7; }
+        .card:nth-child(4) .card-price { color: #feca57; }
+        .card:nth-child(5) .card-price { color: #ff6b6b; }
+        .card:nth-child(6) .card-price { color: #48dbfb; }
+
+        /* Buttons */
+        .btn {
+            width: 100%; padding: .85rem; border: none; border-radius: 14px;
+            font-weight: 600; cursor: pointer; font-size: 1rem;
+            transition: all .3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,107,107,0.4);
+        }
+        .btn:disabled {
+            background: #b2bec3; cursor: not-allowed; transform: none;
+        }
+        .btn-secondary {
+            background: #6c5ce7; color: white; padding: .8rem 1.5rem;
+            margin-top: 1rem; display: inline-block;
+        }
+
+        /* Cart */
+        .cart-item {
+            display: flex; justify-content: space-between; padding: 1rem 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        .cart-total {
+            text-align: right; font-size: 1.4rem; margin: 1.2rem 0;
+            font-weight: 600; color: #2d3436;
+        }
+
+        /* Form */
+        .form input, .form textarea {
+            width: 100%; padding: .9rem; margin-bottom: 1rem;
+            border: 2px solid #dfe6e9; border-radius: 14px; font-size: 1rem;
+            transition: border .3s;
+        }
+        .form input:focus, .form textarea:focus {
+            outline: none; border-color: #6c5ce7;
+        }
+        .payment-grid {
+            display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .8rem;
+        }
+
+        /* Success */
+        .success-msg {
+            font-size: 1.2rem; color: #00b894; margin: 1rem 0;
+            font-weight: 600;
+        }
+
+        /* Tracking */
+        .track-input {
+            display: flex; gap: .8rem; margin-bottom: 1.5rem;
+        }
+        .track-input input {
+            flex: 1; padding: .9rem; border: 2px solid #dfe6e9; border-radius: 14px;
+        }
+        .tracking-timeline {
+            padding: 1.5rem; background: #f8f9fa; border-radius: 16px;
+            border-left: 6px solid #55efc4;
+        }
+        .timeline-step {
+            display: flex; align-items: center; margin: 1rem 0; font-size: 1.1rem;
+        }
+        .timeline-step .dot {
+            width: 18px; height: 18px; border-radius: 50%; margin-right: .8rem;
+            background: #b2bec3; transition: background .3s;
+        }
+        .timeline-step.active .dot { background: #00b894; }
+        .timeline-step.current { font-weight: 600; color: #00b894; }
+
+        /* Footer */
+        .footer {
+            text-align: center; padding: 2rem; color: #636e72; font-size: .9rem;
+        }
+
+        .hidden { display: none !important; }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column; gap: 1rem; text-align: center; }
+            .payment-grid { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">ShopVivid</div>
+        <nav class="nav">
+            <a href="#products">Products</a>
+            <a href="#cart" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <!-- Products -->
+        <section id="products-section" class="section">
+            <h2 class="section-title">Our Products</h2>
+            <div id="products" class="grid"></div>
+        </section>
+
+        <!-- Cart -->
+        <section id="cart-section" class="section hidden">
+            <h2 class="section-title">Your Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">Total: <strong id="cart-total">$0.00</strong></div>
+            <button id="checkout-btn" class="btn btn-primary" disabled>Proceed to Checkout</button>
+        </section>
+
+        <!-- Checkout -->
+        <section id="checkout-section" class="section hidden">
+            <h2 class="section-title">Checkout</h2>
+            <form id="checkout-form" class="form">
+                <input type="text" placeholder="Full Name" required/>
+                <input type="email" placeholder="Email" required/>
+                <textarea placeholder="Shipping Address" rows="3" required></textarea>
+
+                <div class="payment-grid">
+                    <input type="text" placeholder="Card Number (e.g. 4242 4242 4242 4242)" required/>
+                    <input type="text" placeholder="MM/YY" required/>
+                    <input type="text" placeholder="CVV" maxlength="3" required/>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Place Order</button>
+            </form>
+        </section>
+
+        <!-- Confirmation -->
+        <section id="confirmation-section" class="section hidden">
+            <h2 class="section-title">Order Confirmed!</h2>
+            <p class="success-msg">Thank you for shopping with us!</p>
+            <p><strong>Order ID:</strong> <span id="order-id"></span></p>
+            <p><strong>Tracking #:</strong> <span id="tracking-number"></span></p>
+            <button id="track-btn" class="btn btn-secondary">Track Shipment</button>
+        </section>
+
+        <!-- Tracking -->
+        <section id="tracking-section" class="section hidden">
+            <h2 class="section-title">Track Your Shipment</h2>
+            <div class="track-input">
+                <input type="text" id="track-input" placeholder="Enter tracking number"/>
+                <button id="do-track" class="btn btn-primary">Track</button>
+            </div>
+            <div id="tracking-status" class="tracking-timeline"></div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2025 ShopVivid – Built with Pure HTML, CSS & JS
+    </footer>
+</div>
+
+<script>
+    // === PRODUCT DATA ===
+    const products = [
+        { id: 1, name: "Neon Wireless Earbuds", price: 89.99, img: "https://picsum.photos/300/180?random=1", stock: 20 },
+        { id: 2, name: "Rainbow Smartwatch", price: 249.99, img: "https://picsum.photos/300/180?random=2", stock: 12 },
+        { id: 3, name: "Sunset Laptop Sleeve", price: 34.99, img: "https://picsum.photos/300/180?random=3", stock: 30 },
+        { id: 4, name: "Aurora USB-C Hub", price: 59.99, img: "https://picsum.photos/300/180?random=4", stock: 18 },
+        { id: 5, name: "Galaxy Mechanical Keyboard", price: 149.99, img: "https://picsum.photos/300/180?random=5", stock: 8 },
+        { id: 6, name: "Prism Webcam 4K", price: 119.99, img: "https://picsum.photos/300/180?random=6", stock: 15 }
+    ];
+
+    let cart = [];
+    let currentOrder = null;
+
+    const els = {
+        products: document.getElementById('products'),
+        cartItems: document.getElementById('cart-items'),
+        cartCount: document.getElementById('cart-count'),
+        cartTotal: document.getElementById('cart-total'),
+        checkoutBtn: document.getElementById('checkout-btn'),
+        checkoutForm: document.getElementById('checkout-form'),
+        orderId: document.getElementById('order-id'),
+        trackingNumber: document.getElementById('tracking-number'),
+        trackBtn: document.getElementById('track-btn'),
+        doTrack: document.getElementById('do-track'),
+        trackInput: document.getElementById('track-input'),
+        trackingStatus: document.getElementById('tracking-status'),
+        sections: {
+            products: document.getElementById('products-section'),
+            cart: document.getElementById('cart-section'),
+            checkout: document.getElementById('checkout-section'),
+            confirm: document.getElementById('confirmation-section'),
+            tracking: document.getElementById('tracking-section')
+        }
+    };
+
+    // Render Products
+    function renderProducts() {
+        els.products.innerHTML = '';
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="card-img" style="background-image: url('${p.img}')"></div>
+                <div class="card-body">
+                    <div class="card-title">${p.name}</div>
+                    <div class="card-price">$${p.price.toFixed(2)}</div>
+                    <button class="btn btn-primary" ${p.stock === 0 ? 'disabled' : ''} 
+                            onclick="addToCart(${p.id})">
+                        ${p.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
+                    </button>
+                </div>
+            `;
+            els.products.appendChild(card);
+        });
+    }
+
+    // Cart
+    function addToCart(id) {
+        const p = products.find(x => x.id === id);
+        if (!p || p.stock === 0) return;
+        const item = cart.find(i => i.id === id);
+        if (item) { if (item.quantity < p.stock) item.quantity++; else { alert("Not enough stock!"); return; } }
+        else cart.push({ ...p, quantity: 1 });
+        p.stock--;
+        updateCart(); renderProducts();
+    }
+
+    function updateCart() {
+        els.cartItems.innerHTML = '';
+        let total = 0, count = 0;
+        cart.forEach(item => {
+            const price = item.price * item.quantity;
+            total += price; count += item.quantity;
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `<span><strong>${item.name}</strong> × ${item.quantity}</span><span>$${price.toFixed(2)}</span>`;
+            els.cartItems.appendChild(div);
+        });
+        els.cartCount.textContent = count;
+        els.cartTotal.textContent = `$${total.toFixed(2)}`;
+        els.checkoutBtn.disabled = cart.length === 0;
+    }
+
+    // Navigation
+    function show(section) {
+        Object.values(els.sections).forEach(s => s.classList.add('hidden'));
+        els.sections[section].classList.remove('hidden');
+    }
+    document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        show(a.getAttribute('href').slice(1) === 'cart' ? 'cart' : 'products');
+    }));
+
+    // Checkout
+    els.checkoutBtn.onclick = () => show('checkout');
+    els.checkoutForm.onsubmit = async e => {
+        e.preventDefault();
+        const form = e.target;
+        const payload = {
+            items: cart,
+            customer: { name: form[0].value, email: form[1].value, address: form[2].value },
+            payment: { card: form[3].value, expiry: form[4].value, cvv: form[5].value }
+        };
+        try {
+            const res = await server('/checkout', payload);
+            currentOrder = res.order;
+            show('confirm');
+            els.orderId.textContent = currentOrder.id;
+            els.trackingNumber.textContent = currentOrder.tracking;
+            cart = []; updateCart(); renderProducts();
+        } catch { alert('Payment failed!'); }
+    };
+
+    // Tracking
+    els.trackBtn.onclick = () => { show('tracking'); els.trackInput.value = currentOrder.tracking; trackShipment(currentOrder.tracking); };
+    els.doTrack.onclick = () => trackShipment(els.trackInput.value.trim());
+
+    async function trackShipment(num) {
+        if (!num) return;
+        try {
+            const status = await server(`/track/${num}`);
+            renderTimeline(status);
+        } catch {
+            els.trackingStatus.innerHTML = '<p style="color:#e17055">Invalid tracking number.</p>';
+        }
+    }
+
+    function renderTimeline(d) {
+        const steps = ['Order Placed', 'Processing', 'Shipped', 'In Transit', 'Out for Delivery', 'Delivered'];
+        let html = '';
+        steps.forEach((s, i) => {
+            const active = i <= d.step;
+            const current = i === d.step;
+            html += `<div class="timeline-step ${active ? 'active' : ''} ${current ? 'current' : ''}">
+                <div class="dot"></div><div>${s}${current ? `<br><small>${d.msg} • ${d.time}</small>` : ''}</div>
+            </div>`;
+        });
+        els.trackingStatus.innerHTML = html;
+    }
+
+    // Simulated Server
+    async function server(endpoint, body) {
+        await new Promise(r => setTimeout(r, 600 + Math.random() * 800));
+        if (endpoint === '/checkout') {
+            if (body.items.some(it => products.find(p => p.id === it.id).stock < 0)) throw new Error();
+            return {
+                order: {
+                    id: 'ORD' + Date.now().toString(36).toUpperCase().slice(-6),
+                    tracking: 'TRK' + Math.random().toString(36).substr(2, 9).toUpperCase()
+                }
+            };
+        }
+        if (endpoint.startsWith('/track/')) {
+            const hash = endpoint.split('/').pop().split('').reduce((a,b)=>a+b.charCodeAt(0),0);
+            const statuses = [
+                { step: 0, msg: 'Order confirmed', time: 'Nov 8, 10:30 AM' },
+                { step: 1, msg: 'Preparing package', time: 'Nov 8, 2:15 PM' },
+                { step: 2, msg: 'Shipped via Express', time: 'Nov 9, 9:00 AM' },
+                { step: 3, msg: 'At sorting center', time: 'Nov 9, 3:45 PM' },
+                { step: 4, msg: 'Out for delivery', time: 'Nov 10, 8:00 AM' },
+                { step: 5, msg: 'Delivered!', time: 'Nov 10, 11:20 AM' }
+            ];
+            return statuses[hash % statuses.length];
+        }
+    }
+
+    // Init
+    renderProducts();
+    updateCart();
+    show('products');
+</script>
+</body>
+</html>
